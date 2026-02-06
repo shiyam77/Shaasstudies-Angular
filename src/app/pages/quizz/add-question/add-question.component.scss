@@ -1,0 +1,13 @@
+.selected-option {
+  .form-control {
+    border-color: green;
+    border: 2px solid green;
+  }
+  // background-color: green; /* Apply your desired style */
+  color: green;
+  font-weight: 600; /* Example: white text color */
+}
+
+.unselected-option {
+  background-color: transparent;
+}

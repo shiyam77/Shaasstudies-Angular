@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "dist/shaasstudies",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

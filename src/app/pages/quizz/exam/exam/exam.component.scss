@@ -1,0 +1,477 @@
+
+  
+  .quiz-container {
+    width: 100%;
+    // background-color: #fff;
+    padding: 20px;
+    // margin:auto;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+  }
+  
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .question-section {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .question-count {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .question-text {
+    margin-bottom: 20px;
+  }
+  
+  .answer-section button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .answer-section button.selected {
+    background-color: green;
+  }
+  answer-section button.selected:hover {
+    background-color: green;
+  }
+  .answer-section button:hover {
+    background-color: #2980b9;
+  }
+  
+  .question-navigation {
+    text-align: center;
+  }
+  
+  .question-navigation button {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .question-navigation button:hover {
+    background-color: #27ae60;
+  }
+  
+  .explanation {
+    // background-color: #f0f0f0;
+    border-left: 4px solid #3498db;
+    padding: 10px;
+    margin-top: 20px;
+  }
+  
+  .nav-container {
+    width: 250px;
+    // margin: 0 auto;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+    text-align: center;
+  }
+  .nav-header {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .nav-button {
+    display: inline-block;
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    color: #555;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+  }
+  .nav-button:hover {
+    background-color: #d5d5d5;
+    transform: scale(1.1);
+  }
+  .current {
+    background-color: #f44336;
+    color: #fff;
+  }
+  .nav-help {
+    color: #555;
+    cursor: pointer;
+    font-size: 0.9em;
+  }
+  
+  @media screen and (max-width: 800px) {
+    .quiz-container {
+      width: 95%;
+    }
+  
+    .navigation-panel {
+      width: 100%;
+      height: auto;
+      position: relative;
+    }
+  }
+
+  .center{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  ::ng-deep .cdk-overlay-container{
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+
+
+
+
+  .correct {
+    background-color: green;
+    color: white;
+    padding: 5px 5px 5px 5px;
+    border-radius: 5px;
+  }
+  
+  .selected {
+    background-color: lightgreen; /* Adjust as needed */
+    color: white;
+    padding: 5px 5px 5px 5px;
+    border-radius: 5px;
+  }
+  
+  .wrong-and-selected {
+    background-color: red; /* Override previous selection with red */
+    color: white;
+    padding: 5px 5px 5px 5px;
+    border-radius: 5px;
+  }
+
+  ::ng-deep .mdc-dialog__surface{
+    padding: 20px;
+  }
+
+
+  .btn_close{
+    width: 100px;
+    margin: auto;
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px;
+    font-weight: 600;
+    border-radius: 5px;
+  }
+
+
+  .answer_quest{
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .quest{
+    font-size: 15px;
+    padding-bottom: 5px;
+    margin-bottom: 2px;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  $white: #FCFCFC;
+$gray: #CBCDD3;
+$dark: #777777;
+$error: #EF8D9C;
+$orange: #FFC39E;
+$success: #B0DB7D;
+$secondary: #99DBB4;
+
+@import url('https://fonts.googleapis.com/css?family=Lato:400,700');
+
+$font: 'Lato', sans-serif;
+
+html {
+  display: grid;
+  min-height: 100%;
+}
+
+body {
+  display: grid;
+  overflow: hidden;
+  font-family: $font;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#container {
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+  width: 700px;
+  height: 250px;
+}
+
+h1 {
+  font-size: 0.9em;
+  font-weight: 100;
+  letter-spacing: 3px;
+  padding-top: 12px;
+  color: $white;
+  padding-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.green {
+  color: darken($secondary, 20%);
+}
+
+.red {
+  color: darken($error, 10%);
+}
+
+.alert {
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+p {
+  margin-top: -5px;
+  font-size: 0.5em;
+  font-weight: 100;
+  color: darken($dark, 10%);
+  letter-spacing: 1px;
+}
+
+button, .dot {
+  cursor: pointer;
+}
+
+#success-box {
+  position: absolute;
+  width: 88%;
+  height: 100%;
+  left: 4%;
+  background: linear-gradient(to bottom right, $success 40%, $secondary 100%);
+  border-radius: 20px;
+  box-shadow: 5px 5px 20px rgba($gray, 10%);
+  perspective: 40px;
+}
+
+#error-box {
+  position: absolute;
+  width: 35%;
+  height: 100%;
+  right: 12%;
+  background: linear-gradient(to bottom left, $error 40%, $orange 100%);
+  border-radius: 20px;
+  box-shadow: 5px 5px 20px rgba($gray, 10%);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: $white;
+  border-radius: 50%;
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  &:hover {
+    background: darken($white, 20%);
+  }
+}
+
+.two {
+  right: 12%;
+  opacity: .5;
+}
+
+.face {
+  position: absolute;
+  width: 7%;
+  height: 15%;
+  background: $white;
+  border-radius: 50%;
+  border: 1px solid $dark;
+  top: 21%;
+  left: 46.5%;
+  z-index: 2;
+  animation: bounce 1s ease-in infinite;
+}
+
+.face2 {
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  background: $white;
+  border-radius: 50%;
+  border: 1px solid $dark;
+  top: 21%;
+  left: 37.5%;
+  z-index: 2;
+  animation: roll 3s ease-in-out infinite;
+}
+
+.eye {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: $dark;
+  border-radius: 50%;
+  top: 40%;
+  left: 20%;
+}
+
+.right {
+  left: 68%;
+}
+
+.mouth {
+  position:absolute;
+  top: 43%;
+  left: 41%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.happy {
+  border: 2px solid;
+  border-color: transparent $dark $dark transparent;
+  transform: rotate(45deg);
+}
+
+.sad {
+  top: 49%;
+  border: 2px solid;
+  border-color: $dark transparent transparent $dark;
+  transform: rotate(45deg);
+}
+
+.shadow {
+  position: absolute;
+  width: 21%;
+  height: 3%;
+  opacity: .5;
+  background: $dark;
+  left: 40%;
+  top: 43%;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.scale {
+  animation: scale 1s ease-in infinite;
+}
+.move {
+  animation: move 3s ease-in-out infinite;
+}
+
+
+.message {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  height: 5%;
+  top: 60%;
+}
+
+.button-box {
+  position: absolute;
+  background: $white;
+  width: 50%;
+  height: 15%;
+  border-radius: 20px;
+  top: 73%;
+  left: 25%;
+  outline: 0;
+  border: none;
+  box-shadow: 2px 2px 10px rgba($dark, .5);
+  transition: all .5s ease-in-out;
+  &:hover {
+    background: darken($white, 5%);
+    transform: scale(1.05);
+    transition: all .3s ease-in-out;
+  }
+}
+
+@keyframes bounce {
+  50% {
+     transform: translateY(-10px);
+  }
+}
+
+@keyframes scale {
+  50% {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes roll {
+  0% {
+    transform: rotate(0deg);
+    left: 25%;
+  }
+  50% {
+    left: 60%;
+    transform: rotate(168deg);
+  }
+  100% {
+    transform: rotate(0deg);
+    left: 25%;
+  }
+}
+
+@keyframes move {
+  0% {
+    left: 25%;
+  }
+  50% {
+    left: 60%;
+  }
+  100% {
+    left: 25%;
+  }
+}
+

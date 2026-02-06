@@ -1,0 +1,18 @@
+
+<div class="container">
+  <div class="card" style="padding: 25px;">
+    <p  style="font-size: 19px;font-weight: 700;">{{ viewdata.title }}</p>
+    <div *ngFor="let option of viewdata?.questions; let j = index">
+      <p style="font-size: 18px;
+      font-weight: 600">{{ option.content }}</p>
+      <ul class="no-bullet">
+        <li class="quest" style="padding-bottom: 5px;">
+          {{ option.options }}
+         </li>
+        <li class="quest">
+          <span  >Correct Answer :  <span style="font-weight: 500;">{{ option.correctAnswer }}</span> </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

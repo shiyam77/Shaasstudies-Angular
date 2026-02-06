@@ -1,0 +1,117 @@
+<div class="card" style="border-radius:20px;">
+  <div class="card-header border-0 pt-6" style="display: block;">
+    <div class="form-container" style="margin-bottom: 30px;">
+      <form [formGroup]="QuestionForm">
+
+        <div class="fv-row row mb-7">
+          <div class="col">
+            <label class=" fw-semibold fs-6 mb-2">Select Module</label>
+            <select class="form-control form-control-solid " formControlName="module">
+              <option *ngFor="let option of moduledata" [value]="option?._id">
+                {{ option?.moduleName }}
+              </option>
+            </select>
+          </div>
+          <div class="col">
+            <label class="required fw-semibold fs-6 mb-2">Title</label>
+            <input type="text" class="form-control form-control-solid" id="title" formControlName="title"
+              required [ngClass]="{
+                  'is-valid': QuestionForm.get('title')?.valid,
+                  'is-invalid':  QuestionForm.get('title')?.invalid ||
+                   (QuestionForm.get('title')?.dirty || QuestionForm.get('title')?.touched) 
+                }">
+            <ng-container *ngIf="QuestionForm.get('title')?.invalid && submitted">
+              <div class="invalid-feedback">
+                <span *ngIf="QuestionForm.get('title')?.errors?.required">
+                  Title is required.
+                </span>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div formArrayName="questions">
+          <div *ngFor="let item of itemsArray.controls; let i = index" [formGroupName]="i">
+            <div class="row">
+              <div class="col">
+                <div class="fv-row mb-7">
+                  <label class="required fw-semibold fs-6 mb-2">Question  {{i + 1}}</label>
+                  <input type="text" class="form-control form-control-solid" formControlName="content" placeholder="Questions">
+                </div>
+              </div>
+            </div>
+
+
+<!-- 
+            <div class="col">
+              <div formArrayName="options">
+                <div *ngFor="let option of getOptionsArray(i).controls; let j = index"  [ngClass]="{'selected-option': isOptionSelected(i, j)}">
+                  <label for="option{{j+1}}">Option {{j+1}}:</label>
+                  <div class="row">
+                    <div class="col-11">
+                      <input class="form-control form-control-solid" type="text" [formControlName]="j">
+                    </div>
+                    <div class="col-1">
+                      <input type="checkbox" [formControlName]="j"  (change)="selectOption(i, j, $event)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+
+            
+            <div class="col">
+              <div formArrayName="options">
+                <!-- <div *ngFor="let option of getOptionsArray(i).controls; let j = index"  [ngClass]="{'selected-option': isOptionSelected(i, j)}"> -->
+                <div *ngFor="let option of getOptionsArray(i).controls; let j = index" >
+                  <label for="option{{j+1}}">Option {{j+1}}:</label>
+                  <div class="row">
+                    <div class="col-11">
+                      <input class="form-control form-control-solid" type="text" [formControlName]="j">
+                    </div>
+                    <div class="col-1" style="margin: auto;">
+                      <input type="checkbox" 
+                      (change)="selectOption(i, j, $event)">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col" style="margin: auto;text-align: end;margin-top: 6px;">
+              <img src="assets/media/sidebar/remove.png" width="35" (click)="removeItem(i)">
+            </div>
+          </div>
+        </div>
+        <div style="margin: auto;text-align: end;margin-top: 6px;">
+          <img src="assets/media/sidebar/plus.png" width="25" (click)="addItem()">
+        </div>
+
+
+     
+
+
+      </form>
+
+      <div class="modal-footer flex-center">
+
+        <button type="reset" id="kt_modal_update_customer_cancel" class="btn btn-light me-3"
+          (click)="dismiss()">
+          Discard
+        </button>
+  
+        <button   (click)="submit()" id="kt_modal_update_customer_submit" class="btn btn-primary"
+          [attr.data-kt-indicator]="isLoading ? 'on' : 'off'">
+          <span class="indicator-label">
+            Submit
+          </span>
+          <span class="indicator-progress">
+            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+          </span>
+        </button>
+  
+      </div>
+  
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+.container{
+    margin: auto !important;
+}
+
+::ng-deep .mat-mdc-dialog-container{
+    margin-left: 100% !important;
+    margin-top: 50% !important;
+}
+
+.correct {
+    background-color: green;
+    color: white;
+    padding: 5px 5px 5px 5px;
+    border-radius: 5px;
+  }
+
+  .quest{
+    font-size: 15px;
+    padding-bottom: 5px;
+    display: block; /* Display list items as blocks */
+    margin-bottom: 2px;
+  }
+  .no-bullet {
+    list-style-type: none;
+    padding-left: 0; /* Remove default padding */
+  }
+  
+ 

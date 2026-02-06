@@ -1,0 +1,21 @@
+
+.correct {
+    background-color: green;
+    color: white;
+    padding: 5px 5px 5px 5px;
+    border-radius: 5px;
+  }
+  
+  .selected {
+    background-color: lightgreen; /* Adjust as needed */
+    color: white;
+    padding: 5px 5px 5px 5px;
+    border-radius: 5px;
+  }
+  
+  .wrong-and-selected {
+    background-color: red; /* Override previous selection with red */
+    color: white;
+    padding: 5px 5px 5px 5px;
+    border-radius: 5px;
+  }

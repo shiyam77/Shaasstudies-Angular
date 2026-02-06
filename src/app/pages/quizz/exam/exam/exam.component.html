@@ -1,0 +1,95 @@
+
+  @if (getUpdate === false && this.currentuser === false){
+    <div class="row">
+      <div class="col-8">
+        <div class="quiz-container">
+          @if (quiz){
+          <header class="quiz-header">
+            <h1>{{quiz.title}}</h1>
+          </header>
+          }
+          <div class="question-section">
+            <div class="question-count">
+              <h2>Question {{ currentQuestionIndex + 1 }}/{{ questions.length }}</h2>
+            </div>
+            <div class="question-text">
+              {{ getCurrentQuestion()?.content }}
+            </div>
+          </div>
+          @for (option of getCurrentQuestion().options; track $index) {
+          <div class="answer-section">
+            <button
+              [ngClass]="{'selected': selectedOptionIndex ===$index, 'correct': submitted && showCorrectAnswers && isCorrectAnswer($index), 'incorrect': submitted && showCorrectAnswers && !isCorrectAnswer($index)}"
+              [class.selected]="isSelectedOption($index)" (click)="selectAnswer(option,$index)">{{option}}</button>
+          </div>
+          }
+          <div class="question-navigation">
+            <button [style.background-color]="(isOptionSelected) ? '' : 'grey'" (click)="goToNextQuestion()"
+              [disabled]="!isOptionSelected" *ngIf="!isLastQuestion()">Next</button>
+            <button *ngIf="submitted && !showCorrectAnswers" (click)="openModal()">Show Correct Answers</button>
+          </div>
+          <div class="question-navigation">
+            <button [style.background-color]="(isOptionSelected || !isLastQuestion() || answersSubmitted) ? '' : 'grey'"
+              style="background-color: darkcyan;" [disabled]="!isOptionSelected"
+              *ngIf="isLastQuestion() && !answersSubmitted" (click)="postAnswers()">Submit</button>
+          </div>
+        </div>
+  
+      </div>
+      <div class="col-4">
+        <div class="nav-container">
+          <div class="nav-header">
+            <span>Question {{ currentQuestionIndex + 1 }}/{{ questions.length }}</span>
+          </div>
+          @for (option of questions; track $index) {
+          <div class="nav-grid">
+            <button class="nav-button"
+              [ngClass]="{'green-background': isNextButton($index), 'orange-background': isCurrentButton($index)}">{{$index
+              + 1}}</button>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+
+
+
+
+<ng-template #modalTemplate>
+  <div>
+    <div *ngFor="let question of modalAnswer; let i = index">
+      <p class="answer_quest">{{ question.question }}</p>
+      <ul>
+        <li class="quest" *ngFor="let option of question.optionsdata; let j = index">
+          <span [ngClass]="{
+            'correct': question.correctanswers === option.options,
+            'selected': question.selectedOption === option.options,
+            'wrong-and-selected': question.correctanswers !== option.options && question.selectedOption === option.options
+          }">
+            {{ option.options }}
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <button class="btn_close" (click)="closeModal()">Close</button>
+</ng-template>
+
+<div *ngIf=" this.getUpdate === true">
+  <div id="container">
+    <div id="success-box">
+      <div class="face">
+        <div class="eye"></div>
+        <div class="eye right"></div>
+        <div class="mouth happy"></div>
+      </div>
+      <div class="shadow scale"></div>
+      <div class="message">
+        <h1 class="alert">Congratulations! You've completed the quiz.</h1>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+::ng-deep .mdc-tab--active {
+  font-family: "Poppins", sans-serif !important;
+  background-color: #2e37a4 !important; /* Set the background color for the active tab label */
+  color: white !important;
+  border-radius: 5px;
+  .mdc-tab__text-label {
+    color: white !important;
+    padding: 15px !important;
+  }
+  .mdc-tab-indicator__content--underline {
+    display: none !important;
+  }
+  .mdc-tab__ripple {
+    display: none !important;
+  }
+}
+
+::ng-deep .mdc-tab {
+  font-family: "Poppins", sans-serif !important;
+}
+::ng-deep .mat-mdc-tab-labels {
+  width: 10% !important;
+}
+
+::ng-deep .mat-mdc-tab-label-container {
+  border-bottom: none !important;
+}

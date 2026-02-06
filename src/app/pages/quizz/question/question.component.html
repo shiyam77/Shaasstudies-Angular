@@ -1,0 +1,109 @@
+<div class="card">
+  <div class="card-header border-0 pt-6">
+    <div class="card-title">
+      <div class="d-flex align-items-center position-relative my-1">
+        <app-keenicon name="magnifier" class="fs-3 position-absolute ms-5"></app-keenicon>
+        <input type="text" data-action="filter" class="form-control form-control-solid w-250px ps-12"
+          placeholder="Search Questions">
+      </div>
+    </div>
+    <div class="card-toolbar">
+      <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-primary" (click)="addQuestion()">
+          Add Questions
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+</div>
+
+
+<div class="card mt-5">
+  <div class="tab ps-3 px-3">
+
+    <mat-tab-group>
+      @for (tab of tabdata; track tab) {
+      <mat-tab [label]="tab">
+        <ng-template matTabContent>
+          <div *ngFor="let item of filteredItems[tab]">
+
+            <div class="card-body py-3">
+              <div class="table-responsive">
+                <table class="table align-middle gs-0 gy-4">
+                  <thead>
+                    <tr class="fw-bolder text-muted bg-light">
+                      <th class="ps-4 min-w-300px t">Title</th>
+                      <th class="min-w-125px">Module</th>
+                      <th class="min-w-200px  rounded-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="symbol symbol-50px me-5">
+                            <span class="text-gray-900 fw-bolder text-hover-primary d-block mb-1 fs-6">
+                              {{ item?.title }}
+                            </span>
+                          </div>
+
+                        </div>
+                      </td>
+                      <td>
+                        <a href="#" class="text-gray-900 fw-bolder text-hover-primary d-block mb-1 fs-6">
+                          {{ item?.module?.moduleName}}
+                        </a>
+                      </td>
+
+                      <td>
+                        <a  (click)="ViewQuestion(item._id)" class="
+                            btn btn-bg-light btn-color-muted btn-active-color-primary btn-sm
+                            px-4
+                            me-2
+                          ">
+                          View
+                        </a>
+                        <a (click)="PostQuestion(item._id)" class="
+                            btn btn-bg-light btn-color-muted btn-active-color-primary btn-sm
+                            px-4
+                          ">
+                          Post Quizz
+                        </a>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </mat-tab>
+      }
+    </mat-tab-group>
+
+  </div>
+
+
+  <!-- <div class="card" style="border-radius:20px;">
+    <div class="card-header border-0 pt-6">
+      @for (tab of tabdata; track tab) {
+      <mat-tab-group  style="width: 100%;padding-bottom: 20px;">
+       
+        <mat-tab [label]="tab" >
+            <div *ngFor="let item of filteredItems[tab]">
+              {{ item.title }} 
+            </div>
+        </mat-tab>
+      </mat-tab-group>
+    }
+    </div>
+    
+  </div>
+   -->
+
+</div>

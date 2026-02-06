@@ -1,0 +1,46 @@
+<div class="card">
+    <div class="card-header border-0 pt-6">
+      <div class="card-title">
+        <div class="d-flex align-items-center position-relative my-1">
+          <app-keenicon name="magnifier" class="fs-3 position-absolute ms-5"></app-keenicon>
+          <input type="text" data-action="filter" class="form-control form-control-solid w-250px ps-12"
+            placeholder="Search Questions">
+        </div>
+      </div>
+      <div class="card-toolbar">
+        <div class="d-flex justify-content-end">
+          <!-- <button  type="button" class="btn btn-primary" data-action="create">
+            Add Questions
+          </button> -->
+        </div>
+      </div>
+    </div>
+  
+  
+    <div class="card-body pt-0">
+      <!-- <app-crud [datatableConfig]="datatableConfig" route="/apps/users" (deleteEvent)="delete($event)" (editEvent)="edit($event)" (createEvent)="create()" [reload]="reloadEvent" [modal]="formModal"></app-crud> -->
+      <app-crud [datatableConfig]="datatableConfig" (deleteEvent)="delete($event)"  
+       [reload]="reloadEvent"></app-crud>
+    </div>
+  
+  </div>
+
+  <ng-template #modalTemplate>
+    <div>
+      <div *ngFor="let question of modalAnswer; let i = index">
+        <p class="answer_quest">{{ question.question }}</p>
+        <ul>
+          <li class="quest" *ngFor="let option of question.optionsdata; let j = index">
+            <span [ngClass]="{
+              'correct': question.correctAnswer === option,
+              'selected': question.selectedOption=== option,
+              'wrong-and-selected': question.correctAnswer !== option && question.selectedOption === option
+            }">
+              {{ option }}
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <button class="btn_close" (click)="closeModal()">Close</button>
+  </ng-template>
